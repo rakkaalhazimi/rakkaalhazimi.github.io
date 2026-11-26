@@ -1,0 +1,65 @@
+<script setup lang="ts">
+  import type { TabsItem } from '@nuxt/ui'
+
+  const items = [
+    {
+      label: 'Software Engineer',
+      icon: 'i-lucide-user',
+      description: 'this is software engineer content',
+      slot: 'software-engineer',
+    },
+    {
+      label: 'Game',
+      icon: 'i-lucide-lock',
+      description: 'this is game content',
+      slot: 'game',
+    },
+    {
+      label: 'Cosplay',
+      icon: 'i-lucide-lock',
+      description: 'this is cosplay content',
+      slot: 'cosplay',
+    }
+  ] satisfies TabsItem[];
+</script>
+
+<template>
+  <UContainer>
+    <UPageHero
+      title="Rakka Alhazimi"
+      headline="Software Engineer, Gamer, Cosplayer"
+      description="Versatile Software Engineer"
+    >
+      <template #headline>
+        <UAvatar
+          src="-"
+          alt="Rakka Alhazimi"
+          loading="lazy"
+          :ui="{ root: 'w-24 h-24' }"
+        />
+      </template>
+    </UPageHero>
+
+    <!-- <UTabs :items="[ { label: 'rakka' } ]" class="w-full" /> -->
+    <UTabs :items="items" :ui="{ trigger: 'grow' }" class="w-full" variant="link">
+      <template #software-engineer="{ item }">
+        <UContainer>
+          <SoftwareEngineerView />
+        </UContainer>
+      </template>
+
+      <template #game="{ item }">
+        <UContainer>
+          <GameView />
+        </UContainer>
+      </template>
+
+      <template #cosplay="{ item }">
+        <UContainer>
+          <CosplayView />
+        </UContainer>
+      </template>
+    </UTabs>
+
+  </UContainer>
+</template>

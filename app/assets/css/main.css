@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@tailwind utilities;
+/* enable tailwind colors */
+
+
+
+@layer base {
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  h1 {
+    @apply text-5xl font-bold;
+    /* line-height: 2.5rem; */
+  }
+
+  h2 {
+    @apply text-3xl font-bold;
+    /* margin-bottom: 0.5rem; */
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+    /* margin-bottom: 0.5rem; */
+  }
+}
