@@ -1,0 +1,38 @@
+skills:
+  programming_languages:
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+  frameworks:
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+  database:
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+  cloud:
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+    - name: "Python"
+      icon_path: "/software-engineer/skills/python.png"
+experiences:
+  - title: "Software Engineer"
+    company: "Widya Wicara"
+    points:
+      - "Bermain permainan papan"
+      - "Bermain tic-tac-toe"
+      - "Minum cokelat panas"
+      - "Mengerjakan puzzle"
+      - "Menonton TV"
+    date_start: "11-01-2022"
+    date_end: "07-01-2026"
+projects:
+  - title: "Vtuber App Web"
+    description: "my projects"
+    date: "01-01-2026"
+    link: "https://github.com/rakkaalhazimi/VtuberApp-BabylonJS"
+    img_path: "/software-engineer/projects/vtuber-app.png"

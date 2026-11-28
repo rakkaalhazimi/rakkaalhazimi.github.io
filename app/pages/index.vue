@@ -24,7 +24,7 @@
 </script>
 
 <template>
-  <UContainer>
+  <UContainer class="max-w-5xl">
     <UPageHero
       title="Rakka Alhazimi"
       headline="Software Engineer, Gamer, Cosplayer"

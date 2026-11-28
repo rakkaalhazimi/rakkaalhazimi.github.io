@@ -9,7 +9,7 @@
 </script>
 
 <template>
-  <div :style="{ gap: `${props.gap / 4}rem` }" class="flex flex-wrap justify-start">
+  <div :style="{ gap: `${props.gap / 4}rem` }" class="flex flex-wrap justify-start items-start">
     <slot></slot>
   </div>
 </template>

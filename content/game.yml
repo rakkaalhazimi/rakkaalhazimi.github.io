@@ -1,0 +1,7 @@
+gacha_games:
+  - title: "Arknight"
+    uid: "123456789"
+    nickname: "WeebOverflow"
+    level: "120"
+    logo_path: "/game/gacha-games/arknights.png"
+    bg_path: ""
