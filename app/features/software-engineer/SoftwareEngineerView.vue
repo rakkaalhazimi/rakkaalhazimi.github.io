@@ -15,13 +15,15 @@
   const frameworks = softwareEngineer.value?.skills.frameworks;
   const database = softwareEngineer.value?.skills.database;
   const cloud = softwareEngineer.value?.skills.cloud;
+  const thirdParty = softwareEngineer.value?.skills.third_party;
 
   // Experiences
   type Experiences = Collections['softwareEngineer']['experiences'];
   type ExperienceAdapter = TimelineItem & Pick<Experiences[number], 'title' | 'company' | 'points'>;
 
   const experiences = softwareEngineer.value?.experiences ?? [];
-  const items: ExperienceAdapter[] = [];
+  experiences.sort((a, b) => b.date_start.localeCompare(a.date_start));
+  const expTimelines: ExperienceAdapter[] = [];
 
   for (const item of experiences) {
     const start = new Date(item.date_start);
@@ -31,44 +33,79 @@
     const startString = getDateLocalString(start);
     const endString = getDateLocalString(end);
 
-    items.push({
+    expTimelines.push({
       title: item.title,
       company: item.company,
       points: item.points,
       date: `${startString} - ${endString}`,
-      icon: 'i-lucide-rocket',
+      avatar: {
+        src: item.icon_path,
+      }
     });
   }
   // console.log(experiences);
 
   // Projects
-  const projects = softwareEngineer.value?.projects;
+  type Projects = Collections['softwareEngineer']['projects'];
+  type ProjectsTimeline = {
+    timelines: TimelineItem[],
+  };
+  type ProjectsAdapter = ProjectsTimeline & Projects[number];
+
+  const projects = softwareEngineer.value?.projects ?? [];
+  const projAdapters: ProjectsAdapter[] = [];
+
+  for (const item of projects) {
+    const timelines: TimelineItem[] = [];
+    for (const [index, p] of item.process.entries()) {
+      timelines.push({
+        title: p,
+        date: `Step#${index + 1}`,
+        icon: 'i-lucide-check',
+      })
+    }
+    projAdapters.push({
+      ...item,
+      timelines,
+    })
+  }
+
 </script>
 
 <template>
   <MyHeaderWithContent header="h1" title="Software Engineer" :gap="16">
-    <MyHeaderWithContent header="h2" title="Skills" :gap="4">
+    <MyHeaderWithContent header="h2" title="Skills" :gap="8">
       <MyHeaderWithContent header="h3" title="Programming Languages">
         <MyPageHFlex :gap="2">
-          <NuxtImg v-for="item in programmingLanguages" :src="item.icon_path" loading="lazy"/>
+          <SkillCard
+            v-for="item in programmingLanguages"
+            :name="item.name"
+            :icon-path="item.icon_path"
+          />
         </MyPageHFlex>
       </MyHeaderWithContent>
 
-      <MyHeaderWithContent header="h3" title="Frameworks">
+      <MyHeaderWithContent header="h3" title="Web Frameworks">
         <MyPageHFlex :gap="2">
-          <NuxtImg v-for="item in frameworks" :src="item.icon_path" loading="lazy"/>
+          <SkillCard v-for="item in frameworks" :name="item.name" :icon-path="item.icon_path"/>
         </MyPageHFlex>
       </MyHeaderWithContent>
 
       <MyHeaderWithContent header="h3" title="Database">
         <MyPageHFlex :gap="2">
-          <NuxtImg v-for="item in database" :src="item.icon_path" loading="lazy"/>
+          <SkillCard v-for="item in database" :name="item.name" :icon-path="item.icon_path"/>
         </MyPageHFlex>
       </MyHeaderWithContent>
 
       <MyHeaderWithContent header="h3" title="Cloud">
         <MyPageHFlex :gap="2">
-          <NuxtImg v-for="item in cloud" :src="item.icon_path" loading="lazy"/>
+          <SkillCard v-for="item in cloud" :name="item.name" :icon-path="item.icon_path"/>
+        </MyPageHFlex>
+      </MyHeaderWithContent>
+
+      <MyHeaderWithContent header="h3" title="Third Party">
+        <MyPageHFlex :gap="2">
+          <SkillCard v-for="item in thirdParty" :name="item.name" :icon-path="item.icon_path"/>
         </MyPageHFlex>
       </MyHeaderWithContent>
 
@@ -76,7 +113,11 @@
 
     <MyHeaderWithContent header="h2" title="Experiences">
       <MyPageVFlex>
-        <UTimeline size="lg" :items="items">
+        <UTimeline
+          size="lg"
+          :items="expTimelines"
+          :ui="{ title: 'text-base md:text-lg font-bold', description: 'text-sm md:text-base' }"
+        >
 
           <!-- Title -->
           <template #title="{ item }">
@@ -84,7 +125,7 @@
           </template>
           <!-- Description -->
           <template #description="{ item }">
-            <ul class="list-disc list-inside space-y-1 mt-1">
+            <ul class="list-disc list-outside space-y-1 pl-3 mt-1">
               <li v-for="point in item.points" :key="point">
                 {{ point }}
               </li>
@@ -97,22 +138,31 @@
 
     <MyHeaderWithContent header="h2" title="Projects">
       <MyPageVFlex>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <UCard
-            v-for="item in projects"
+        <div class="grid grid-cols-1 gap-4">
+          <ProjectCard
+            v-for="item in projAdapters"
             :title="item.title"
             :description="item.description"
-            class="w-full"
-            :ui="{ header: 'p-0 sm:p-0' }"
+            :timelines="item.timelines"
+            :img-path="item.img_path"
+          ></ProjectCard>
+          <!-- <UPageCard
+            v-for="item in projAdapters"
+            orientation="horizontal"
+            reverse
+            :ui="{ container: 'p-0 sm:p-0', header: 'overflow-y-scroll' }"
           >
             <template #header>
-              <NuxtImg :src="item.img_path"/>
+              <h3>{{ item.title }}</h3>
+              <p>
+                <span>Goal:</span>
+                <span>{{ item.goal }}</span>
+              </p>
+              <p>Process:</p>
+              <UTimeline :items="item.timelines"/>
             </template>
-
-            <p class="text-highlighted font-semibold">{{ item.title }}</p>
-            <p class="mt-1 text-muted text-sm">{{ item.description }}</p>
-            <NuxtLink :to="item.link">link</NuxtLink>
-          </UCard>
+            <NuxtImg :src="item.img_path" class="w-full"/>
+          </UPageCard> -->
         </div>
       </MyPageVFlex>
     </MyHeaderWithContent>

@@ -14,11 +14,14 @@ const createExperienceSchema = () => z.object({
   points: z.array(z.string()),
   date_start: z.date(),
   date_end: z.date(),
+  icon_path: z.string(),
 })
 
 const createProjectSchema = () => z.object({
   title: z.string(),
   description: z.string(),
+  goal: z.string(),
+  process: z.array(z.string()),
   date: z.date(),
   link: z.string(),
   img_path: z.string(),
@@ -62,6 +65,7 @@ export default defineContentConfig({
           frameworks: z.array(createLogoSchema()),
           database: z.array(createLogoSchema()),
           cloud: z.array(createLogoSchema()),
+          third_party: z.array(createLogoSchema()),
         }),
         experiences: z.array(createExperienceSchema()),
         projects: z.array(createProjectSchema()),

@@ -17,7 +17,13 @@ export default defineNuxtConfig({
 
   components: [
     '~/components',
-    { path: '~/features', pattern: '*/*.vue', pathPrefix: false },
-    { path: '~/features', pattern: '*/components/**', pathPrefix: false },
+    { path: '~/features', pattern: '**/*.vue', pathPrefix: false },
   ],
+
+  imports: {
+    dirs: [
+      '~/composables',
+      '~/features/*/composables'
+    ]
+  }
 })

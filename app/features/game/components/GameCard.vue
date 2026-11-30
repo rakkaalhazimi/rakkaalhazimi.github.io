@@ -1,0 +1,51 @@
+<script lang="ts" setup>
+  const props = defineProps<{
+    title: string;
+    nickname: string;
+    level: string;
+    uid: string;
+    logoPath: string;
+  }>();
+
+  const toast = useToast();
+
+  async function copyUid() {
+    await navigator.clipboard.writeText(props.uid);
+    toast.add({
+      title: 'UID copied',
+      description: props.uid,
+      icon: 'i-lucide-check',
+      color: 'success',
+    });
+  }
+</script>
+
+<template>
+  <div class="
+    p-4
+    bg-default ring ring-default
+    hover:border-primary
+    transition-colors
+    "
+  >
+    <MyPageHFlex :gap="6">
+      <NuxtImg :src="props.logoPath" sizes="128" />
+      <div class="w-full">
+        <h2>{{ props.title }}</h2>
+        <p>Nickname: {{ props.nickname }}</p>
+        <p>Level: {{ props.level }}</p>
+        <div class="flex items-center gap-1">
+          <p>UID: {{ props.uid }}</p>
+          <UButton
+            icon="i-lucide-copy"
+            size="xs"
+            variant="ghost"
+            color="neutral"
+            aria-label="Copy UID"
+            @click="copyUid"
+          />
+        </div>
+      </div>
+    </MyPageHFlex>
+  </div>
+</template>

@@ -32,9 +32,9 @@
     >
       <template #headline>
         <UAvatar
-          src="-"
+          src="/avatar.jpg"
           alt="Rakka Alhazimi"
-          loading="lazy"
+          sizes="128"
           :ui="{ root: 'w-24 h-24' }"
         />
       </template>
