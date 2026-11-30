@@ -60,6 +60,7 @@ export default defineContentConfig({
       type: 'data',
       source: 'software-engineer.yml',
       schema: z.object({
+        about: z.string(),
         skills: z.object({
           programming_languages: z.array(createLogoSchema()),
           frameworks: z.array(createLogoSchema()),

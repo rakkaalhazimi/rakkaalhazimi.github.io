@@ -9,6 +9,9 @@
       .first()
   })
 
+  // About
+  const about = softwareEngineer.value?.about;
+
   // Skills
   // console.log('SE: ', softwareEngineer.value);
   const programmingLanguages = softwareEngineer.value?.skills.programming_languages;
@@ -74,6 +77,9 @@
 
 <template>
   <MyPageVFlex :gap="16">
+    <MyHeaderWithContent header="h2" title="Software Engineer" :gap="8">
+      <p>{{ about }}</p>
+    </MyHeaderWithContent>
     <MyHeaderWithContent header="h2" title="Skills" :gap="8">
       <MyHeaderWithContent header="h3" title="Programming Languages">
         <MyPageHFlex :gap="2">
