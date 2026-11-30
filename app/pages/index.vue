@@ -4,19 +4,19 @@
   const items = [
     {
       label: 'Software Engineer',
-      icon: 'i-lucide-user',
+      icon: 'i-lucide-code',
       description: 'this is software engineer content',
       slot: 'software-engineer',
     },
     {
       label: 'Game',
-      icon: 'i-lucide-lock',
+      icon: 'i-lucide-gamepad-2',
       description: 'this is game content',
       slot: 'game',
     },
     {
       label: 'Cosplay',
-      icon: 'i-lucide-lock',
+      icon: 'i-lucide-drama',
       description: 'this is cosplay content',
       slot: 'cosplay',
     }
