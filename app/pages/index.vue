@@ -3,19 +3,19 @@
 
   const items = [
     {
-      label: 'Software Engineer',
+      label: 'As a Programmer',
       icon: 'i-lucide-code',
       description: 'this is software engineer content',
       slot: 'software-engineer',
     },
     {
-      label: 'Game',
+      label: 'As a Gamer',
       icon: 'i-lucide-gamepad-2',
       description: 'this is game content',
       slot: 'game',
     },
     {
-      label: 'Cosplay',
+      label: 'As a Cosplayer',
       icon: 'i-lucide-drama',
       description: 'this is cosplay content',
       slot: 'cosplay',
@@ -26,8 +26,7 @@
 <template>
   <UPageHero
     title="Rakka Alhazimi"
-    headline="Software Engineer, Gamer, Cosplayer"
-    description="Versatile Software Engineer"
+    :ui="{ description: 'mt-4' }"
   >
     <template #headline>
       <UAvatar
@@ -36,6 +35,13 @@
         sizes="128"
         :ui="{ root: 'w-24 h-24' }"
       />
+    </template>
+
+    <template #description>
+      <p>Economics Graduate who learned programming since 2019</p>
+      <p class="mt-4 text-sm font-semibold text-secondary">
+          Programmer, Gamer, and Cosplayer
+      </p>
     </template>
   </UPageHero>
 
