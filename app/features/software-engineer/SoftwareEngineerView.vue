@@ -73,7 +73,7 @@
 </script>
 
 <template>
-  <MyHeaderWithContent header="h1" title="Software Engineer" :gap="16">
+  <MyPageVFlex :gap="16">
     <MyHeaderWithContent header="h2" title="Skills" :gap="8">
       <MyHeaderWithContent header="h3" title="Programming Languages">
         <MyPageHFlex :gap="2">
@@ -166,6 +166,6 @@
         </div>
       </MyPageVFlex>
     </MyHeaderWithContent>
-  </MyHeaderWithContent>
+  </MyPageVFlex>
 
 </template>
