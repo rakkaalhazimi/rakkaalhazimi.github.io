@@ -42,7 +42,7 @@
       </UPageHero>
 
       <!-- <UTabs :items="[ { label: 'rakka' } ]" class="w-full" /> -->
-      <UTabs :items="items" :ui="{ trigger: 'grow' }" class="w-full" variant="link">
+      <UTabs :items="items" :unmount-on-hide="false" :ui="{ trigger: 'grow' }" class="w-full" variant="link">
         <template #software-engineer="{ item }">
           <UContainer>
             <SoftwareEngineerView />
