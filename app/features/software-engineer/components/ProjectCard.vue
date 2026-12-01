@@ -4,32 +4,40 @@
   const props = defineProps<{
     title: string;
     description: string;
+    link: string;
     imgPath: string;
     timelines: TimelineItem[];
   }>();
 </script>
 
 <template>
-  <div className="
-      grid grid-cols-2
+  <div
+    class="
+      flex flex-col
       rounded-lg
-      bg-default ring ring-default divide-y divide-default
-    ">
-    <div>
-      <LazyNuxtImg :src="props.imgPath"></LazyNuxtImg>
-    </div>
-
-    <div className="relative">
-      <!-- "absolute inset-0" prevent the col height to follow the grid -->
-      <div className="absolute inset-4 overflow-y-auto">
-        <MyPageVFlex :gap="8">
-          <MyPageVFlex :gap="4">
-            <h3>{{ props.title }}</h3>
-            <p class="text-muted text-base">{{ props.description }}</p>
-          </MyPageVFlex>
-          <UTimeline size="sm" :items="props.timelines" :defaultValue="props.timelines.length"/>
-        </MyPageVFlex>
+      bg-neutral-50 ring ring-default
+    "
+  >
+    <LazyNuxtImg :src="props.imgPath" class="rounded-t-lg" />
+    <MyPageVFlex class="justify-between p-4 sm:p-6 h-full">
+      <div>
+        <h3>{{ props.title }}</h3>
+        <p class="text-muted text-base">{{ props.description }}</p>
       </div>
-    </div>
+      <div class="grow-0 self-end">
+        <UButton
+          as="a"
+          :href="props.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          trailing-icon="i-lucide-arrow-up-right"
+          size="md"
+          variant="outline"
+          class="cursor-pointer"
+        >
+          Link
+        </UButton>
+      </div>
+    </MyPageVFlex>
   </div>
 </template>

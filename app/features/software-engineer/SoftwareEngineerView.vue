@@ -144,12 +144,13 @@
 
     <MyHeaderWithContent header="h2" title="Projects">
       <MyPageVFlex>
-        <div class="grid grid-cols-1 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <ProjectCard
             v-for="item in projAdapters"
             :title="item.title"
             :description="item.description"
             :timelines="item.timelines"
+            :link="item.link"
             :img-path="item.img_path"
           ></ProjectCard>
           <!-- <UPageCard

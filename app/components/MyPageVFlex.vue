@@ -9,7 +9,7 @@
 </script>
 
 <template>
-  <div :style="{ gap: `${props.gap / 4}rem` }" class="flex flex-col">
+  <div :style="{ gap: `${props.gap / 4}rem` }" class="flex flex-col w-full">
     <slot></slot>
   </div>
 </template>
