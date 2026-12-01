@@ -5,6 +5,7 @@
     level: string;
     uid: string;
     logoPath: string;
+    bgPath: string;
   }>();
 
   const toast = useToast();
@@ -23,10 +24,16 @@
 <template>
   <div class="
     p-4
-    bg-default ring ring-default
-    hover:border-primary
+    rounded-lg
+    ring ring-default hover:ring-primary
     transition-colors
     "
+    :style="{
+      backgroundImage: `url(${props.bgPath})`,
+      backgroundColor: 'rgba(255, 255, 255, 0.8)',
+      backgroundBlendMode: 'lighten',
+      backgroundSize: 'cover',
+    }"
   >
     <MyPageHFlex :gap="6">
       <NuxtImg :src="props.logoPath" sizes="128" />
