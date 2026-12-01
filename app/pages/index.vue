@@ -39,7 +39,7 @@
 
     <template #description>
       <p>Economics Graduate who learned programming since 2019</p>
-      <p class="mt-4 text-sm font-semibold text-secondary">
+      <p class="mt-4 text-sm font-normal text-primary">
           Programmer, Gamer, and Cosplayer
       </p>
     </template>
