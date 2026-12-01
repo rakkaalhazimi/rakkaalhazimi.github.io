@@ -25,18 +25,27 @@
   <div class="
     p-4
     rounded-lg
-    ring ring-default hover:ring-primary
+    ring ring-default
+    hover:-translate-y-1 hover:drop-shadow-lg/40
     transition-colors
     "
     :style="{
-      backgroundImage: `url(${props.bgPath})`,
-      backgroundColor: 'rgba(255, 255, 255, 0.8)',
+      backgroundImage: `linear-gradient(30deg,
+        rgba(255,255,255,0.85) 0%,
+        rgba(255,255,255,0.6) 45%,
+        rgba(255,255,255,0) 70%),
+        url(${props.bgPath})`,
       backgroundBlendMode: 'lighten',
       backgroundSize: 'cover',
     }"
   >
     <MyPageHFlex :gap="6">
-      <NuxtImg :src="props.logoPath" sizes="128" />
+      <NuxtImg
+        :src="props.logoPath"
+        densities="1"
+        sizes="128"
+        class="rounded-lg"
+      />
       <div class="w-full">
         <h2>{{ props.title }}</h2>
         <p>Nickname: {{ props.nickname }}</p>
