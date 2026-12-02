@@ -42,8 +42,7 @@
     <MyPageHFlex :gap="6">
       <NuxtImg
         :src="props.logoPath"
-        densities="1"
-        sizes="128"
+        sizes="96"
         class="rounded-lg"
       />
       <div class="w-full">
