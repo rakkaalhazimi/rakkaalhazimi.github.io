@@ -149,6 +149,7 @@
             v-for="item in projAdapters"
             :title="item.title"
             :description="item.description"
+            :categories="item.categories"
             :timelines="item.timelines"
             :link="item.link"
             :img-path="item.img_path"

@@ -20,7 +20,7 @@ const createExperienceSchema = () => z.object({
 const createProjectSchema = () => z.object({
   title: z.string(),
   description: z.string(),
-  goal: z.string(),
+  categories: z.array(z.string()),
   process: z.array(z.string()),
   date: z.date(),
   link: z.string(),
