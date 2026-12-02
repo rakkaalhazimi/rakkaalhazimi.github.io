@@ -39,6 +39,8 @@ skills:
       icon_path: "/software-engineer/skills/docker-logo.png"
     - name: "Kubernetes"
       icon_path: "/software-engineer/skills/kubernetes-logo.png"
+    - name: "Redis"
+      icon_path: "/software-engineer/skills/redis-logo.png"
 experiences:
   - title: "Software Engineer"
     company: "Widya Wicara"
