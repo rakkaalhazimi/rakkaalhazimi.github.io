@@ -56,6 +56,7 @@
   type ProjectsAdapter = ProjectsTimeline & Projects[number];
 
   const projects = softwareEngineer.value?.projects ?? [];
+  projects.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   const projAdapters: ProjectsAdapter[] = [];
 
   for (const item of projects) {

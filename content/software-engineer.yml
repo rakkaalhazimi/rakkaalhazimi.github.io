@@ -85,7 +85,7 @@ projects:
       - "Setup Computer Vision worker for pose, face and hand landmarks"
       - "Draw the landmarks on the screen"
       - "Translate the landmarks from user into MMD movement"
-    date: "01-01-2026"
+    date: "09-25-2026"
     link: "https://github.com/rakkaalhazimi/VtuberApp-BabylonJS"
     img_path: "/software-engineer/projects/vtuber-app.png"
 
@@ -115,7 +115,7 @@ projects:
       - "Setup Computer Vision worker for pose, face and hand landmarks"
       - "Draw the landmarks on the screen"
       - "Translate the landmarks from user into MMD movement"
-    date: "10-12-2023"
+    date: "08-15-2024"
     link: "https://transkripsi.id"
     img_path: "/software-engineer/projects/widya-transkripsi.png"
 
@@ -128,7 +128,7 @@ projects:
       - "Setup Computer Vision worker for pose, face and hand landmarks"
       - "Draw the landmarks on the screen"
       - "Translate the landmarks from user into MMD movement"
-    date: "10-12-2023"
+    date: "07-05-2026"
     link: "https://rakka-vercel-toolbox.vercel.app/"
     img_path: "/software-engineer/projects/rakka-toolbox.png"
 
@@ -154,6 +154,6 @@ projects:
       - "Setup Computer Vision worker for pose, face and hand landmarks"
       - "Draw the landmarks on the screen"
       - "Translate the landmarks from user into MMD movement"
-    date: "10-12-2023"
+    date: "10-19-2021"
     link: "https://www.youtube.com/watch?v=JTZp70w8Kks&ab_channel=RakkaAlhazimi"
     img_path: "/software-engineer/projects/dino-ai.png"
