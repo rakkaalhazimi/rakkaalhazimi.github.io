@@ -11,7 +11,7 @@
     p-2 w-24 h-24
     cursor-default
     rounded-lg border border-transparent
-    hover:border-primary hover:bg-primary-50
+    hover:border-primary hover:bg-primary/10
     transition-all"
   >
     <LazyNuxtImg :src="props.iconPath" sizes="48"/>

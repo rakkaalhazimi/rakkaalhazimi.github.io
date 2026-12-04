@@ -17,8 +17,8 @@
       cursor-default
       flex flex-col
       rounded-lg
-      bg-neutral-50 ring ring-default
-      hover:bg-primary-50 hover:ring-1 hover:ring-primary
+      bg-default ring ring-default
+      hover:bg-primary/10 hover:ring-1 hover:ring-primary
       transition-color
     "
   >

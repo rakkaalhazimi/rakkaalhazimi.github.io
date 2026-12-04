@@ -23,6 +23,7 @@
 
 <template>
   <div class="
+    relative
     p-4
     rounded-lg
     ring ring-default
@@ -30,15 +31,16 @@
     transition-colors
     "
     :style="{
-      backgroundImage: `linear-gradient(30deg,
-        rgba(255,255,255,0.85) 0%,
-        rgba(255,255,255,0.6) 45%,
-        rgba(255,255,255,0) 70%),
-        url(${props.bgPath})`,
+      backgroundImage: `url(${props.bgPath})`,
       backgroundSize: 'cover',
     }"
   >
-    <MyPageHFlex :gap="6">
+    <div class="
+      pointer-events-none absolute inset-0 rounded-lg
+      bg-linear-30 from-white/85 via-white/60 to-transparent
+      dark:from-black/85 dark:via-black/60 dark:to-transparent
+    "></div>
+    <MyPageHFlex :gap="6" class="relative">
       <NuxtImg
         :src="props.logoPath"
         sizes="96"
