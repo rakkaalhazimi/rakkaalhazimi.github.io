@@ -35,7 +35,6 @@
         rgba(255,255,255,0.6) 45%,
         rgba(255,255,255,0) 70%),
         url(${props.bgPath})`,
-      backgroundBlendMode: 'lighten',
       backgroundSize: 'cover',
     }"
   >
