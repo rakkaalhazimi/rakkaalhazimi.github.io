@@ -40,7 +40,7 @@ const createCosplaySchema = () => z.object({
   character: z.string(),
   event_name: z.string(),
   date: z.date(),
-  img_path: z.date(),
+  img_path: z.string(),
 })
 
 export default defineContentConfig({
