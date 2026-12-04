@@ -54,7 +54,7 @@
           :description="item.event_name"
           :ui="{ body: 'p-0 sm:p-0' }"
         >
-          <NuxtImg :src="item.img_path" :width="item.width" :height="item.height" loading="lazy"></NuxtImg>
+          <img :src="item.img_path" :width="item.width" :height="item.height" loading="lazy"></img>
         </UCard>
       </UScrollArea>
     </MyHeaderWithContent>
