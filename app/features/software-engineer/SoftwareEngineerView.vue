@@ -145,16 +145,17 @@
 
     <MyHeaderWithContent header="h2" title="Projects">
       <MyPageVFlex>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <ProjectCard
+        <div class="grid grid-cols-1 gap-8">
+          <ProjectSteamCard
             v-for="item in projAdapters"
             :title="item.title"
             :description="item.description"
             :categories="item.categories"
-            :timelines="item.timelines"
             :link="item.link"
+            :date="item.date"
             :img-path="item.img_path"
-          ></ProjectCard>
+            :images="item.images ?? []"
+          ></ProjectSteamCard>
           <!-- <UPageCard
             v-for="item in projAdapters"
             orientation="horizontal"

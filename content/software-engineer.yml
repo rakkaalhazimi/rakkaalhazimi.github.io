@@ -88,6 +88,10 @@ projects:
     date: "09-25-2026"
     link: "https://github.com/rakkaalhazimi/VtuberApp-BabylonJS"
     img_path: "/software-engineer/projects/vtuber-app.png"
+    images:
+      - "/software-engineer/projects/vtuber-app/face-estimate.png"
+      - "/software-engineer/projects/vtuber-app/pose-estimate.png"
+      - "/software-engineer/projects/vtuber-app/texture.png"
 
   - title: "Widya Notulensi"
     description: "Record and Transcript Online Meeting"
@@ -103,6 +107,10 @@ projects:
     date: "10-12-2023"
     link: "https://notulensi.id"
     img_path: "/software-engineer/projects/widya-notulensi.png"
+    images:
+      - "/software-engineer/projects/widya-notulensi/login.png"
+      - "/software-engineer/projects/widya-notulensi/summary.png"
+      - "/software-engineer/projects/widya-notulensi/transcription.png"
 
   - title: "Widya Transkripsi"
     description: "Record and Transcript Online Meeting"
@@ -118,6 +126,10 @@ projects:
     date: "08-15-2024"
     link: "https://transkripsi.id"
     img_path: "/software-engineer/projects/widya-transkripsi.png"
+    images:
+      - "/software-engineer/projects/widya-transkripsi/dashboard.png"
+      - "/software-engineer/projects/widya-transkripsi/transcription.png"
+      - "/software-engineer/projects/widya-transkripsi/pricing.png"
 
   - title: "Rakka Toolbox"
     description: "List of tools that Rakka use as a Software Engineer"
@@ -131,6 +143,10 @@ projects:
     date: "07-05-2026"
     link: "https://rakka-vercel-toolbox.vercel.app/"
     img_path: "/software-engineer/projects/rakka-toolbox.png"
+    images:
+      - "/software-engineer/projects/rakka-toolbox/url-shorthener.png"
+      - "/software-engineer/projects/rakka-toolbox/audio-trimmer.png"
+      - "/software-engineer/projects/rakka-toolbox/arknights-stronghold.png"
 
   - title: "MMD Viewer with OpenGL"
     description: "View MMD Model with OpenGL. Read your raw .mmd file and show it on your screen"

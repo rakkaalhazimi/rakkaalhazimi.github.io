@@ -25,6 +25,7 @@ const createProjectSchema = () => z.object({
   date: z.date(),
   link: z.string(),
   img_path: z.string(),
+  images: z.array(z.string()).optional(),
 })
 
 const createGameSchema = () => z.object({
