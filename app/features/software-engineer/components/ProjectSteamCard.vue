@@ -115,7 +115,8 @@
           color="neutral"
           variant="ghost"
           aria-label="Close preview"
-          class="fixed top-4 right-4 z-50 text-white cursor-pointer"
+          class="fixed top-4 right-4 z-50 hover:bg-white/20! cursor-pointer"
+          :ui="{ leadingIcon: 'text-white' }"
           @click="previewOpen = false"
         />
         <UCarousel
