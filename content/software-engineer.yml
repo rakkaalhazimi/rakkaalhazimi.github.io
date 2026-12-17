@@ -160,6 +160,7 @@ projects:
     date: "10-12-2023"
     link: "https://github.com/rakkaalhazimi/VtuberAppOpenGL"
     img_path: "/software-engineer/projects/mmd-opengl.png"
+    
   - title: "Dino Chrome AI"
     description: "Train an agent in dino runner game from chrome with reinforcement learning."
     categories:
@@ -173,3 +174,20 @@ projects:
     date: "10-19-2021"
     link: "https://www.youtube.com/watch?v=JTZp70w8Kks&ab_channel=RakkaAlhazimi"
     img_path: "/software-engineer/projects/dino-ai.png"
+    
+  - title: "Pose Meme"
+    description: "Play funny video based on the user pose estimation."
+    categories:
+      - "Computer Vision"
+    process:
+      - "Load the MMD model in BABYLONJS"
+      - "Setup Computer Vision worker for pose, face and hand landmarks"
+      - "Draw the landmarks on the screen"
+      - "Translate the landmarks from user into MMD movement"
+    date: "12-06-2025"
+    link: "https://www.linkedin.com/posts/rakka-alhazimi-707848198_python-opencv-meme-activity-7404203006847586304-yiwx?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC5mHfcBhTGMFD2Xu0R3BV16pBqZW-1VUZI"
+    img_path: "software-engineer/projects/pose-meme.png"
+    images:
+      - "software-engineer/projects/pose-meme/berisik.png"
+      - "software-engineer/projects/pose-meme/jokowi.png"
+      - "software-engineer/projects/pose-meme/prabowo.png"
