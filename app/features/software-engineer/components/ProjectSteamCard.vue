@@ -21,10 +21,13 @@
 
   const previewOpen = ref(false);
   const previewIndex = ref(0);
+  const previewActiveIndex = ref(0);
   const previewSession = ref(0);
+  const imageLen = props.images.length;
 
   function openPreview(index: number) {
     previewIndex.value = index;
+    previewActiveIndex.value = index;
     previewSession.value++;
     previewOpen.value = true;
   }
@@ -119,8 +122,15 @@
           :key="previewSession"
           :items="props.images"
           :start-index="previewIndex"
+          :prev="{ variant: previewActiveIndex === 0 ? 'ghost' : 'subtle' }"
+          :next="{ variant: previewActiveIndex >= imageLen - 1 ? 'ghost' : 'subtle' }"
           arrows
           class="w-full"
+          :ui="{
+            prev: 'start-4 sm:start-4',
+            next: 'end-4 sm:end-4',
+          }"
+          @select="previewActiveIndex = $event"
         >
           <template #default="{ item }">
             <NuxtImg
