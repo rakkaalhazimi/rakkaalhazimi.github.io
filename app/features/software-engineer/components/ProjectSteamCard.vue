@@ -114,6 +114,7 @@
           icon="i-lucide-x"
           color="neutral"
           variant="ghost"
+          square
           aria-label="Close preview"
           class="fixed top-4 right-4 z-50 hover:bg-white/20! cursor-pointer"
           :ui="{ leadingIcon: 'text-white' }"

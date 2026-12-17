@@ -9,6 +9,16 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  icon: {
+    clientBundle: {
+      icons: [
+        'lucide:x',
+        'lucide:arrow-left',
+        'lucide:arrow-right',
+      ],
+    },
+  },
+
   vite: {
     plugins: [
       tailwindcss(),
